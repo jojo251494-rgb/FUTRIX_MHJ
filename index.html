@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTRIX-MHJ | Learn & Compete</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f5fb;
+ color:#252442;
+}
+header{
+ background:linear-gradient(135deg,#39256f,#7652cb);
+ color:white;
+ padding:25px 18px;
+ border-radius:0 0 28px 28px;
+}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
+.tag{font-size:12px;color:#e9dfff}
+.points{
+ background:#ffffff25;
+ border:1px solid #ffffff50;
+ padding:10px 14px;
+ border-radius:15px;
+ font-weight:bold;
+}
+main{padding:18px;max-width:650px;margin:auto}
+.welcome{margin:22px 0}
+.welcome h2{margin-bottom:7px}
+.welcome p{color:#777}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:20px;
+ margin:15px 0;
+ box-shadow:0 4px 15px #27205b10;
+}
+.card h3{margin-top:0}
+.word{
+ background:#f0ebff;
+ padding:22px;
+ text-align:center;
+ border-radius:16px;
+ margin:15px 0;
+}
+.word h2{font-size:32px;color:#6342ad;margin:8px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:12px;
+ background:#704ac1;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+ margin:5px 2px;
+}
+button:disabled{opacity:.4}
+.secondary{background:#eee9fa;color:#583d91}
+.answers button{
+ display:block;
+ width:100%;
+ margin:9px 0;
+ background:#f0edfa;
+ color:#39256f;
+ text-align:right;
+}
+.answers button:disabled{opacity:1}
+.result{font-weight:bold;line-height:1.8}
+.stat{
+ background:#f4f0ff;
+ padding:15px;
+ border-radius:14px;
+ text-align:center;
+ flex:1;
+}
+.stats{display:flex;gap:10px}
+.stat strong{font-size:23px;color:#6846ae;display:block}
+.challenge{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #eee;
+}
+.challenge span{font-size:25px}
+nav{
+ position:sticky;
+ bottom:0;
+ background:white;
+ display:flex;
+ justify-content:space-around;
+ padding:13px 2px;
+ box-shadow:0 -3px 12px #0001;
+}
+nav a{
+ color:#6846ae;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:bold;
+}
+footer{text-align:center;color:#888;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <div class="logo">FUTRIX-MHJ</div>
+   <div class="tag">LEARN • PLAY • COMPETE</div>
+  </div>
+  <div class="points">⭐ <span id="points">0</span> نقطة</div>
+ </div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h2>أهلاً بك في FUTRIX! 👋</h2>
+  <p>كل يوم فرصة جديدة تتعلم فيها حاجة وتثبت قدراتك.</p>
+ </section>
+
+ <section class="card" id="words">
+  <h3>📚 كلمات اليوم</h3>
+  <p>اتعلم كلمات إنجليزية جديدة كل يوم.</p>
+  <div class="word">
+   <small>كلمة اليوم</small>
+   <h2 id="word">Achieve</h2>
+   <p id="meaning">اضغط لإظهار المعنى</p>
+   <button onclick="reveal()">اظهر المعنى</button>
+  </div>
+  <p id="sentence">استخدم الكلمة في جملة من عندك!</p>
+  <button class="secondary" onclick="nextWord()">الكلمة التالية ←</button>
+ </section>
+
+ <section class="card" id="quiz">
+  <h3>🧠 اختبر نفسك</h3>
+  <p id="question">ما معنى كلمة Achieve؟</p>
+  <div class="answers" id="answers"></div>
+  <p class="result" id="result"></p>
+  <button id="nextQuestion" onclick="nextQuiz()" style="display:none">السؤال التالي</button>
+ </section>
+
+ <section class="card">
+  <h3>🔥 تحديات اليوم</h3>
+  <div class="challenge">
+   <span>📖</span>
+   <div>تعلم 3 كلمات إنجليزية<br><small>ابدأ من قسم الكلمات</small></div>
+  </div>
+  <div class="challenge">
+   <span>🧠</span>
+   <div>أجب عن أسئلة الاختبار<br><small>اختبر معلوماتك</small></div>
+  </div>
+  <div class="challenge">
+   <span>🌟</span>
+   <div>اجمع 10 نقاط جديدة<br><small>واصل تقدمك</small></div>
+  </div>
+ </section>
+
+ <section class="card" id="friends">
+  <h3>🏆 منافسة الأصدقاء</h3>
+  <p>قريباً: تحديات جماعية وترتيب بين الأصدقاء.</p>
+  <p>كل طالب هيقدر يتابع تقدمه ويتنافس مع أصحابه.</p>
+ </section>
+
+ <section class="card" id="achievements">
+  <h3>📊 إنجازاتك</h3>
+  <div class="stats">
+   <div class="stat">
+    <strong id="total">0</strong>
+    <small>النقاط</small>
+   </div>
+   <div class="stat">
+    <strong id="correct">0</strong>
+    <small>إجابات صحيحة</small>
+   </div>
+  </div>
+  <p>استمر في التعلم، كل نقطة بتقربك من هدفك!</p>
+ </section>
+
+</main>
+
+<nav>
+ <a href="#words">📚 الكلمات</a>
+ <a href="#quiz">🧠 الاختبار</a>
+ <a href="#friends">🏆 الأصدقاء</a>
+ <a href="#achievements">📊 إنجازاتي</a>
+</nav>
+
+<footer>FUTRIX-MHJ © 2026 | Your time is your opportunity.</footer>
+
+<script>
+const vocabulary=[
+ {word:"Achieve",meaning:"يحقق",sentence:"I want to achieve my goals."},
+ {word:"Improve",meaning:"يطور / يحسن",sentence:"I want to improve my English."},
+ {word:"Knowledge",meaning:"المعرفة",sentence:"Knowledge is power."},
+ {word:"Challenge",meaning:"تحدي",sentence:"I enjoy every challenge."},
+ {word:"Success",meaning:"النجاح",sentence:"Success needs hard work."}
+];
+
+let wordIndex=0;
+let points=Number(localStorage.getItem("futrixPoints"))||0;
+let correct=Number(localStorage.getItem("futrixCorrect"))||0;
+let quizIndex=0;
+let answered=false;
+
+const quizzes=[
+ {q:"ما معنى Achieve؟",a:["ينسى","يحقق","يكتب"],correct:1},
+ {q:"ما معنى Improve؟",a:["يحسن","يخسر","ينام"],correct:0},
+ {q:"ما معنى Knowledge؟",a:["الوقت","اللعب","المعرفة"],correct:2},
+ {q:"ما معنى Challenge؟",a:["تحدي","راحة","صداقة"],correct:0},
+ {q:"ما معنى Success؟",a:["الفشل","النجاح","المحاولة"],correct:1}
+];
+
+function updatePoints(){
+ document.getElementById("points").innerText=points;
+ document.getElementById("total").innerText=points;
+ document.getElementById("correct").innerText=correct;
+ localStorage.setItem("futrixPoints",points);
+ localStorage.setItem("futrixCorrect",correct);
+}
+
+function showWord(){
+ let w=vocabulary[wordIndex];
+ document.getElementById("word").innerText=w.word;
+ document.getElementById("meaning").innerText="اضغط لإظهار المعنى";
+ document.getElementById("sentence").innerText="استخدم الكلمة في جملة من عندك!";
+}
+function reveal(){
+ let w=vocabulary[wordIndex];
+ document.getElementById("meaning").innerText=w.meaning;
+ document.getElementById("sentence").innerText=w.sentence;
+}
+function nextWord(){
+ wordIndex=(wordIndex+1)%vocabulary.length;
+ showWord();
+}
+
+function renderQuiz(){
+ answered=false;
+ let q=quizzes[quizIndex];
+ document.getElementById("question").innerText=q.q;
+ document.getElementById("result").innerText="";
+ document.getElementById("nextQuestion").style.display="none";
+ let area=document.getElementById("answers");
+ area.innerHTML="";
+ q.a.forEach((choice,index)=>{
+  let b=document.createElement("button");
+  b.innerText=choice;
+  b.onclick=()=>checkAnswer(index,b);
+  area.appendChild(b);
+ });
+}
+
+function checkAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ let q=quizzes[quizIndex];
+ let buttons=document.querySelectorAll("#answers button");
+ buttons.forEach(b=>b.disabled=true);
+ if(index===q.correct){
+  points+=10;
+  correct++;
+  button.style.background="#d7f5df";
+  button.style.color="#176438";
+  document.getElementById("result").innerText="إجابة صحيحة! +10 نقاط 🎉";
+ }else{
+  button.style.background="#ffe1e1";
+  button.style.color="#9b2929";
+  buttons[q.correct].style.background="#d7f5df";
+  buttons[q.correct].style.color="#176438";
+  document.getElementById("result").innerText="حاولي مرة أخرى في السؤال القادم 🌟";
+ }
+ updatePoints();
+ document.getElementById("nextQuestion").style.display="inline-block";
+}
+function nextQuiz(){
+ quizIndex=(quizIndex+1)%quizzes.length;
+ renderQuiz();
+}
+
+updatePoints();
+showWord();
+renderQuiz();
+</script>
+</body>
+</html>
